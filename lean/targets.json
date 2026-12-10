@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-090154-0667-chen-klco-2026-hildebrand-negative-index-persistence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For two qudits of equal local dimension $d>3$, take a density-matrix spectrum\n$$\n\\lambda_1\\ge \\lambda_2\\ge\\cdots\\ge\\lambda_{d^2}\\ge 0,\\qquad \\sum_{k=1}^{d^2}\\lambda_k=1.\n$$\nLet $S_+=\\{(i,j):1\\le i\\le j\\le d\\}$ and $S_-=\\{(i,j):1\\le i<j\\le d\\}$. A pair of bijective rank orderings $\\sigma_\\pm:S_\\pm\\to\\{1,\\ldots,|S_\\pm|\\}$ is admissible if there exist real numbers $x_1>\\cdots>x_d>0$ such that\n$$\n\\begin{aligned}\n\\sigma_+(p)<\\sigma_+(q)&\\implies x_i x_j\\ge x_k x_l\n&& (p=(i,j),\\ q=(k,l)\\in S_+),\\\\\n\\sigma_+(p)<\\sigma_+(q)&\\implies \\sigma_-(p)<\\sigma_-(q)\n&& (p,q\\in S_-).\n\\end{aligned}\n$$\nThus products tied in value may be ordered consistently with these conditions. For each admissible pair form the real symmetric Hildebrand matrix $L$ by\n$$\nL_{ii}=2\\lambda_{d^2+1-\\sigma_+(i,i)},\\qquad\nL_{ij}=L_{ji}=\\lambda_{d^2+1-\\sigma_+(i,j)}-\\lambda_{\\sigma_-(i,j)}\\quad(i<j).\n$$\nChen and Klco prove in Theorem II.2 that for $d=3$ the two such matrices have at most one negative eigenvalue each. Is the following assertion true for all higher local dimensions?\n\nFor every integer $d>3$, every spectrum as above, and every admissible pair $(\\sigma_+,\\sigma_-)$, the number of strictly negative eigenvalues of $L$, counted with multiplicity, is at most one.",
+          "title": "Does the Chen–Klco one-negative-eigenvalue bound for Hildebrand matrices persist in higher dimensions?",
+          "value": "The assertion isolates the negative-eigenvalue restriction on which the qutrit–qutrit APPT purity derivation relies. Resolving its higher-dimensional persistence determines whether this component of the derivation extends to every equal-local-dimension qudit pair."
+        },
+        "zh": {
+          "statement": "考虑两个局部维数均为 $d>3$ 的多能级量子系统。取密度矩阵的有序谱\n$$\n\\lambda_1\\ge \\lambda_2\\ge\\cdots\\ge\\lambda_{d^2}\\ge 0,\\qquad \\sum_{k=1}^{d^2}\\lambda_k=1.\n$$\n令 $S_+=\\{(i,j):1\\le i\\le j\\le d\\}$，$S_-=\\{(i,j):1\\le i<j\\le d\\}$。设 $\\sigma_\\pm:S_\\pm\\to\\{1,\\ldots,|S_\\pm|\\}$ 为双射排序。若存在实数 $x_1>\\cdots>x_d>0$，使\n$$\n\\begin{aligned}\n\\sigma_+(p)<\\sigma_+(q)&\\implies x_i x_j\\ge x_k x_l\n&& (p=(i,j),\\ q=(k,l)\\in S_+),\\\\\n\\sigma_+(p)<\\sigma_+(q)&\\implies \\sigma_-(p)<\\sigma_-(q)\n&& (p,q\\in S_-),\n\\end{aligned}\n$$\n则称该排序对可容许。因此乘积相等时可以按上述条件相容地排序。对每个可容许排序对，定义实对称 Hildebrand 矩阵 $L$\n$$\nL_{ii}=2\\lambda_{d^2+1-\\sigma_+(i,i)},\\qquad\nL_{ij}=L_{ji}=\\lambda_{d^2+1-\\sigma_+(i,j)}-\\lambda_{\\sigma_-(i,j)}\\quad(i<j).\n$$\nChen 与 Klco 在定理 II.2 中证明，$d=3$ 时的两个这类矩阵各至多有一个负特征值。下列断言在所有更高局部维数中是否成立？\n\n对于每个整数 $d>3$、任意上述有序谱及任意可容许排序对 $(\\sigma_+,\\sigma_-)$，矩阵 $L$ 严格小于零的特征值个数（按重数计）至多为一。",
+          "title": "Chen–Klco 的 Hildebrand 矩阵至多一个负特征值的界在高维是否仍成立？",
+          "value": "该断言刻画三能级–三能级 APPT 态纯度推导所依赖的负特征值个数限制。确定它在高维是否继续成立，可以判断这一证明环节能否推广到任意同维数的多能级量子系统。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthew Chen",
+          "Natalie Klco"
+        ],
+        "locator": "arXiv:2610.10820v1, §V, Discussion, printed and PDF p. 16, right column, paragraph beginning “Given the multifaceted value of the analytic APPT purity bound”. The question concerns the persistence of the rank bound of Theorem II.2 for d > 3. The rank bound and the two qutrit–qutrit matrices are in §II C, p. 5, Theorem II.2 and Eq. (5a)–(5b).",
+        "path": "README.md",
+        "prior_credit": "Matthew Chen and Natalie Klco prove in Theorem II.2 of arXiv:2610.10820v1 (§II C, p. 5, and Appendix A) that for any ordered two-qutrit density-matrix spectrum (d = 3), the two Hildebrand matrices in Eqs. (5a) and (5b) each have at most one strictly negative eigenvalue. In §V (Discussion, p. 16), they ask whether this bound persists for the corresponding inequalities in qudit–qudit systems with d > 3, leaving the question open in that version.",
+        "revision": "0954ecc95ad4f7192d01676f2f9992d88e04c898",
+        "sha256": "0cdb431d1caeb79a7589c218e42aed7cf0c24fb580d14ac0e16832fcf9498196"
+      },
+      "state": "preparing",
+      "target_digest": "460b0fe1464865c6e5352fde886ef0b01d873dbf0075a677dde2cd7699549305"
+    }
+  }
 }
