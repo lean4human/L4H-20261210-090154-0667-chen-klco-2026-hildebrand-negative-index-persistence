@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension three supplies the source theorem, and the first dimension in the frozen target is four.",
+      "clause": "equal-local-dimension",
+      "conclusion": "The proposed bound applies in every eligible dimension, so a witness at local dimension four can disprove it.",
+      "definitions": "The Hildebrand matrix has dimension d, whereas the underlying bipartite spectrum has d times d entries.",
+      "dependencies": "Lean models natural dimensions by ℕ and each coordinate by Fin d. Both are provided by Mathlib.",
+      "hypotheses": "The sole dimension premise is 3 < d, with the same d used by both ordering types and the spectrum.",
+      "nonvacuity": "Dimension four meets the premise, and the all-equal normalized spectrum gives a density-matrix spectrum there.",
+      "quantifiers": "Every natural d strictly greater than three is quantified, and d supplies each of the two local dimensions.",
+      "scope_and_credit": "Chen and Klco ask about higher equal local dimensions in the right column of §V, p. 16 of arXiv:2610.10820v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues and zero eigenvalues are allowed by the weak order and nonnegativity premises.",
+      "clause": "density-spectrum",
+      "conclusion": "Every such spectrum is eligible for the Hildebrand matrix negative-index bound.",
+      "definitions": "Antitone gives nonincreasing spectral order. Pointwise nonnegativity and finite sum one give density-matrix spectra.",
+      "dependencies": "Mathlib provides finite sums, the real order and the Antitone predicate used by OrderedSpectrum.",
+      "hypotheses": "The theorem premise concerns all such spectra, including states outside the absolutely PPT set.",
+      "nonvacuity": "For d greater than three, the constant spectrum with value 1 divided by d squared satisfies all three conditions.",
+      "quantifiers": "For every eligible d, the claim quantifies over every function from Fin (d * d) to the real numbers.",
+      "scope_and_credit": "Chen and Klco Theorems II.1 and II.2 start from ordered density-matrix eigenvalues, and §II C uses trace-one normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal pairs occur in UT, while every strictly upper-triangular pair is also included in UT by weakening its inequality.",
+      "clause": "rank-pair-domains",
+      "conclusion": "These are the two rank maps whose compatibility and matrix entries are specified in the subsequent clauses.",
+      "definitions": "UT uses the weak order and PositiveIndex uses the strict order. An equivalence ranks each pair exactly once.",
+      "dependencies": "The local subtype abbreviations and the Mathlib Fintype.card and Equiv definitions specify the rank domains.",
+      "hypotheses": "The pairs carry their stated upper-triangular inequalities and the finite rank types have the matching cardinalities.",
+      "nonvacuity": "Both pair sets are finite. Sorting their products and restricting the sorted list to strict pairs provides compatible ranks.",
+      "quantifiers": "For each eligible d the claim ranges over all bijections on each of the two types of pairs.",
+      "scope_and_credit": "The pair sets and rank bijections are Hildebrand’s construction in Ref. [51], used by Chen and Klco for the corresponding inequalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Different products may tie even for strictly decreasing positive witness entries, so the weak product inequality is essential.",
+      "clause": "compatibility",
+      "conclusion": "Every and only pair satisfying this witness condition is admitted to the universal negative-index bound.",
+      "definitions": "StrictAnti and pointwise positivity model the witness. Compatible compares products weakly and imposes the inherited strict order.",
+      "dependencies": "Local definitions Compatible and Admissible use StrictAnti and minusToPlus, whose subtype inclusion preserves both coordinates.",
+      "hypotheses": "The same witness satisfies both conditions. On two strict pairs the plus ranks are compared after inclusion into UT.",
+      "nonvacuity": "Every eligible dimension admits a strictly decreasing positive vector. Sort its plus products and rank the strict pairs in inherited order.",
+      "quantifiers": "For each candidate rank pair there must exist a real witness vector, and each ordering implication ranges over all eligible pairs.",
+      "scope_and_credit": "The compatibility convention is Hildebrand’s Definition 1 and the associated set Σ±, as recorded in the pinned TrureTuring problem archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal belongs only to the plus branch. Below the diagonal the adjoint supplies the same entry as obtained above it.",
+      "clause": "hildebrand-matrix",
+      "conclusion": "Adding the array and its adjoint doubles the diagonal spectrum entry and subtracts the forward minus contribution above the diagonal.",
+      "definitions": "Fin.rev converts the embedded zero-based plus rank into reversed spectral indexing. The minus cast gives forward indexing.",
+      "dependencies": "The index casts use subtype cardinality bounds. Matrix conjugate transpose and the Hermitian lemma come from Mathlib.",
+      "hypotheses": "The rank domains bound both indices inside Fin (d * d). Real entries are coerced to complex entries before the adjoint sum.",
+      "nonvacuity": "The compatible rank construction and any normalized spectrum supply a defined Hermitian matrix in each eligible dimension.",
+      "quantifiers": "Every matrix entry is determined by the current spectrum and rank pair, with the off-diagonal formula stated for i < j.",
+      "scope_and_credit": "The construction is Hildebrand’s Eq. (2), cited as Ref. [51]. At d = 3 its two matrices have the entries of Chen–Klco Eqs. (5a) and (5b).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues are outside the filtered set. Negative repetitions contribute one count for each eigenvalue index.",
+      "clause": "negative-index-bound",
+      "conclusion": "The registered proposition is the persistence bound of at most one. The fixed TrureTuring result proves its negation.",
+      "definitions": "Hermitian eigenvalues are indexed by Fin d. The filtered cardinality counts strictly negative positions with multiplicity.",
+      "dependencies": "The count uses Mathlib Hermitian eigenvalues and Finset.card. The fixed RHLinalg.negIndex counts the same strictly negative indices.",
+      "hypotheses": "The target uses the ordered spectrum and admissibility premises and the Hermitian proof for the matrix so obtained.",
+      "nonvacuity": "The constant normalized spectrum and a compatible rank pair meet the premises. The upper bound also permits a count of zero.",
+      "quantifiers": "The final bound is universal over dimensions above three, all ordered density spectra and every admissible rank pair.",
+      "scope_and_credit": "Chen and Klco prove the dimension-three result and raise persistence in §V. The sole credited fixed refutation here is TrureTuring’s result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e1565fbac47354027cf7297e7f21fc97e063ace47e9300ac68c529cbca061d46",
+  "repository": "lean4human/L4H-20261210-090154-0667-chen-klco-2026-hildebrand-negative-index-persistence",
+  "reviewer_operation": "site-review-F7iZ5g6c1DbOEUFF1MWClwv5TKWUIHarEItbBw5pvCM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for the equal-local-dimension quantifier, ordered trace-one spectrum, bijective rank domains, compatibility witness and weak ties, Hildebrand matrix entries and the strict negative-index conclusion. Chen and Klco’s Theorem II.2 and the corresponding inequalities in §V fix the bound and its direction. Hildebrand Ref. [51] supplies the higher-dimensional matrix construction as recorded by the fixed problem archive. Each obligation is anchored in the frozen manuscript and in the frozen Lean file.",
+  "source_digest": "0cdb431d1caeb79a7589c218e42aed7cf0c24fb580d14ac0e16832fcf9498196",
+  "target_id": "proposition"
+}

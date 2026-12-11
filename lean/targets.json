@@ -24,6 +24,30 @@
           "value": "该断言刻画三能级–三能级 APPT 态纯度推导所依赖的负特征值个数限制。确定它在高维是否继续成立，可以判断这一证明环节能否推广到任意同维数的多能级量子系统。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound begins at d = 4. The source treatment of d = 3 is recorded as prior credit. Equal spectral entries, zero spectral entries, and tied products are allowed. Zero matrix eigenvalues are excluded from the count.",
+        "correspondence": {
+          "conclusion": "The target bounds by one the number of strictly negative eigenvalues of every admissible Hildebrand matrix, with repeats counted by the eigenvalue index.",
+          "correspondence": "The change from one-based ranks to Fin preserves the plus reversal and forward minus rank. The Hermitian realization preserves the real symmetric spectrum, including multiplicity.",
+          "definitions": "Hildebrand’s weak and strict pair sets, compatible bijective rank orderings, and real symmetric matrix are represented by finite pair subtypes, equivalences and the sum of a real-entry complex array with its adjoint.",
+          "hypotheses": "The same d indexes both subsystems. The spectrum has d squared ordered nonnegative entries of total one. Admissibility uses a strictly decreasing positive real witness, weak product comparisons and induced minus ranks.",
+          "reviewer": "site-review-F7iZ5g6c1DbOEUFF1MWClwv5TKWUIHarEItbBw5pvCM",
+          "scope": "The frozen proposition is the universal persistence question at d greater than three. Chen and Klco’s two-qutrit theorem is the source case. Ref. [51] supplies the matrix construction, and the pinned TrureTuring result separately supplies a dimension-four refutation.",
+          "source_statement": "Chen and Klco §V, p. 16 asks whether Theorem II.2’s rank limit for the corresponding matrix inequalities persists in qudit–qudit systems with equal local dimension d greater than three."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines its own pair sets, rank maps, matrix and index count. The separate proof candidate imports the pinned TrureTuring declaration and uses the negation of the same complete universal proposition.",
+        "domains": "The parameter is a natural local dimension greater than three. Spectrum entries and ordering witnesses are real, and the matrix is d by d with real entries viewed over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "a0eb0237122fcf01dbea7aa8dfe315010cc6331b167411d8473023d0128a3a29",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e1565fbac47354027cf7297e7f21fc97e063ace47e9300ac68c529cbca061d46"
+        },
+        "nonvacuity": "In every eligible dimension the constant trace-one spectrum is available. A strictly decreasing positive witness yields a sorted plus rank, with the minus rank assigned by sorting the strict pairs in the inherited order.",
+        "preparer": "site-publication-0954ecc95ad4f7192d01676f2f9992d88e04c898",
+        "reviewer": "site-review-F7iZ5g6c1DbOEUFF1MWClwv5TKWUIHarEItbBw5pvCM",
+        "source_sha256": "0cdb431d1caeb79a7589c218e42aed7cf0c24fb580d14ac0e16832fcf9498196",
+        "target_digest": "460b0fe1464865c6e5352fde886ef0b01d873dbf0075a677dde2cd7699549305"
+      },
       "source": {
         "authors": [
           "Matthew Chen",
@@ -35,7 +59,7 @@
         "revision": "0954ecc95ad4f7192d01676f2f9992d88e04c898",
         "sha256": "0cdb431d1caeb79a7589c218e42aed7cf0c24fb580d14ac0e16832fcf9498196"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "460b0fe1464865c6e5352fde886ef0b01d873dbf0075a677dde2cd7699549305"
     }
   }

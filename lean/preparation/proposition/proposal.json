@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d>3$, every spectrum as above, and every admissible pair",
+      "id": "equal-local-dimension",
+      "lean_fragment": "∀ d : ℕ, 3 < d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "take a density-matrix spectrum\n$$\n\\lambda_1\\ge \\lambda_2\\ge\\cdots\\ge\\lambda_{d^2}\\ge 0,\\qquad \\sum_{k=1}^{d^2}\\lambda_k=1.\n$$",
+      "id": "density-spectrum",
+      "lean_fragment": "def ChenKlcoHildebrand.OrderedSpectrum (d : ℕ)\n    (lam : Fin (d * d) → ℝ) : Prop :=\n  Antitone lam ∧\n  (∀ i, 0 ≤ lam i) ∧\n  (∑ i, lam i) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_+=\\{(i,j):1\\le i\\le j\\le d\\}$ and $S_-=\\{(i,j):1\\le i<j\\le d\\}$. A pair of bijective rank orderings $\\sigma_\\pm:S_\\pm\\to\\{1,\\ldots,|S_\\pm|\\}$",
+      "id": "rank-pair-domains",
+      "lean_fragment": "abbrev ChenKlcoHildebrand.UT (d : ℕ) :=\n  {p : Fin d × Fin d // p.1 ≤ p.2}\n\nabbrev ChenKlcoHildebrand.PositiveIndex (d : ℕ) :=\n  {p : Fin d × Fin d // p.1 < p.2}\n\nabbrev ChenKlcoHildebrand.PlusOrdering (d : ℕ) :=\n  ChenKlcoHildebrand.UT d ≃ Fin (Fintype.card (ChenKlcoHildebrand.UT d))\n\nabbrev ChenKlcoHildebrand.MinusOrdering (d : ℕ) :=\n  ChenKlcoHildebrand.PositiveIndex d ≃ Fin (Fintype.card (ChenKlcoHildebrand.PositiveIndex d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is admissible if there exist real numbers $x_1>\\cdots>x_d>0$ such that\n$$\n\\begin{aligned}\n\\sigma_+(p)<\\sigma_+(q)&\\implies x_i x_j\\ge x_k x_l\n&& (p=(i,j),\\ q=(k,l)\\in S_+),\\\\\n\\sigma_+(p)<\\sigma_+(q)&\\implies \\sigma_-(p)<\\sigma_-(q)\n&& (p,q\\in S_-).\n\\end{aligned}\n$$\nThus products tied in value may be ordered consistently with these conditions.",
+      "id": "compatibility",
+      "lean_fragment": "def ChenKlcoHildebrand.Compatible {d : ℕ}\n    (sigmaP : ChenKlcoHildebrand.PlusOrdering d) (sigmaM : ChenKlcoHildebrand.MinusOrdering d)\n    (x : Fin d → ℝ) : Prop :=\n  (∀ p q : ChenKlcoHildebrand.UT d,\n    sigmaP p < sigmaP q →\n      x q.1.1 * x q.1.2 ≤ x p.1.1 * x p.1.2) ∧\n  (∀ p q : ChenKlcoHildebrand.PositiveIndex d,\n    sigmaP (ChenKlcoHildebrand.minusToPlus p) < sigmaP (ChenKlcoHildebrand.minusToPlus q) →\n      sigmaM p < sigmaM q)\n\ndef ChenKlcoHildebrand.Admissible {d : ℕ}\n    (sigmaP : ChenKlcoHildebrand.PlusOrdering d) (sigmaM : ChenKlcoHildebrand.MinusOrdering d) : Prop :=\n  ∃ x : Fin d → ℝ,\n    StrictAnti x ∧\n    (∀ i, 0 < x i) ∧\n    ChenKlcoHildebrand.Compatible sigmaP sigmaM x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each admissible pair form the real symmetric Hildebrand matrix $L$ by\n$$\nL_{ii}=2\\lambda_{d^2+1-\\sigma_+(i,i)},\\qquad\nL_{ij}=L_{ji}=\\lambda_{d^2+1-\\sigma_+(i,j)}-\\lambda_{\\sigma_-(i,j)}\\quad(i<j).\n$$",
+      "id": "hildebrand-matrix",
+      "lean_fragment": "noncomputable def ChenKlcoHildebrand.plusIndex {d : ℕ}\n    (r : Fin (Fintype.card (ChenKlcoHildebrand.UT d))) : Fin (d * d) :=\n  (Fin.castLE\n    (by\n      simpa only [ChenKlcoHildebrand.UT, Fintype.card_prod, Fintype.card_fin] using\n        (Fintype.card_subtype_le\n          (fun p : Fin d × Fin d => p.1 ≤ p.2)))\n    r).rev\n\nnoncomputable def ChenKlcoHildebrand.minusIndex {d : ℕ}\n    (r : Fin (Fintype.card (ChenKlcoHildebrand.PositiveIndex d))) : Fin (d * d) :=\n  Fin.castLE\n    (by\n      simpa only [ChenKlcoHildebrand.PositiveIndex, Fintype.card_prod, Fintype.card_fin] using\n        (Fintype.card_subtype_le\n          (fun p : Fin d × Fin d => p.1 < p.2)))\n    r\n\nnoncomputable def ChenKlcoHildebrand.hildebrandArray (d : ℕ)\n    (lam : Fin (d * d) → ℝ)\n    (sigmaP : ChenKlcoHildebrand.PlusOrdering d) (sigmaM : ChenKlcoHildebrand.MinusOrdering d) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  fun i j =>\n    if hij : i ≤ j then\n      (lam (ChenKlcoHildebrand.plusIndex (sigmaP ⟨(i, j), hij⟩)) : ℂ)\n    else\n      -(lam (ChenKlcoHildebrand.minusIndex\n        (sigmaM ⟨(j, i), lt_of_not_ge hij⟩)) : ℂ)\n\nnoncomputable def ChenKlcoHildebrand.hildebrandMatrix (d : ℕ)\n    (lam : Fin (d * d) → ℝ)\n    (sigmaP : ChenKlcoHildebrand.PlusOrdering d) (sigmaM : ChenKlcoHildebrand.MinusOrdering d) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  let A := ChenKlcoHildebrand.hildebrandArray d lam sigmaP sigmaM\n  A + Aᴴ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the number of strictly negative eigenvalues of $L$, counted with multiplicity, is at most one.",
+      "id": "negative-index-bound",
+      "lean_fragment": "noncomputable def ChenKlcoHildebrand.negIndex {d : ℕ}\n    {A : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) : ℕ :=\n  Finset.card (Finset.univ.filter (fun i : Fin d => hA.eigenvalues i < 0))\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 3 < d →\n    ∀ lam : Fin (d * d) → ℝ,\n      ChenKlcoHildebrand.OrderedSpectrum d lam →\n      ∀ (sigmaP : ChenKlcoHildebrand.PlusOrdering d) (sigmaM : ChenKlcoHildebrand.MinusOrdering d),\n        ChenKlcoHildebrand.Admissible sigmaP sigmaM →\n        ChenKlcoHildebrand.negIndex\n          (ChenKlcoHildebrand.hildebrandMatrix_isHermitian d lam sigmaP sigmaM) ≤ 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0954ecc95ad4f7192d01676f2f9992d88e04c898",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the universal persistence assertion for all ordered density-matrix spectra and all admissible Hildebrand rank pairs. The recorded TrureTuring result supplies a local-dimension-four disproof.",
+      "credit": "Chen and Klco posed the higher-dimensional question in §V of arXiv:2610.10820v1 and proved the two-qutrit theorem. Hildebrand supplied the spectral criterion and its matrices. The pinned TrureTuring declaration supplies the separate formal refutation.",
+      "motivation": "Chen and Klco use the one-negative-eigenvalue bound in their exact two-qutrit APPT purity derivation and ask whether that component persists in higher equal local dimensions.",
+      "statement": "For two qudits of equal local dimension $d>3$, take a density-matrix spectrum\n$$\n\\lambda_1\\ge \\lambda_2\\ge\\cdots\\ge\\lambda_{d^2}\\ge 0,\\qquad \\sum_{k=1}^{d^2}\\lambda_k=1.\n$$\nLet $S_+=\\{(i,j):1\\le i\\le j\\le d\\}$ and $S_-=\\{(i,j):1\\le i<j\\le d\\}$. A pair of bijective rank orderings $\\sigma_\\pm:S_\\pm\\to\\{1,\\ldots,|S_\\pm|\\}$ is admissible if there exist real numbers $x_1>\\cdots>x_d>0$ such that\n$$\n\\begin{aligned}\n\\sigma_+(p)<\\sigma_+(q)&\\implies x_i x_j\\ge x_k x_l\n&& (p=(i,j),\\ q=(k,l)\\in S_+),\\\\\n\\sigma_+(p)<\\sigma_+(q)&\\implies \\sigma_-(p)<\\sigma_-(q)\n&& (p,q\\in S_-).\n\\end{aligned}\n$$\nThus products tied in value may be ordered consistently with these conditions. For each admissible pair form the real symmetric Hildebrand matrix $L$ by\n$$\nL_{ii}=2\\lambda_{d^2+1-\\sigma_+(i,i)},\\qquad\nL_{ij}=L_{ji}=\\lambda_{d^2+1-\\sigma_+(i,j)}-\\lambda_{\\sigma_-(i,j)}\\quad(i<j).\n$$\nChen and Klco prove in Theorem II.2 that for $d=3$ the two such matrices have at most one negative eigenvalue each. Is the following assertion true for all higher local dimensions?\n\nFor every integer $d>3$, every spectrum as above, and every admissible pair $(\\sigma_+,\\sigma_-)$, the number of strictly negative eigenvalues of $L$, counted with multiplicity, is at most one.",
+      "title": "Does the Chen–Klco one-negative-eigenvalue bound for Hildebrand matrices persist in higher dimensions?"
+    },
+    "zh": {
+      "contribution": "Lean 将高维延续性写成对全部有序密度矩阵谱与全部可容许 Hildebrand 排序对的全称命题。固定的 TrureTuring 声明提供局部维数四的否证。",
+      "credit": "高维问题由 Chen 与 Klco 在 arXiv:2610.10820v1 第 V 节提出，同篇论文证明了三能级情形。矩阵及谱判据来自 Hildebrand，形式化否证引自独立的固定 TrureTuring 声明。",
+      "motivation": "Chen 与 Klco 在推导三能级–三能级 APPT 态的最大纯度时使用至多一个负特征值的界，并询问这一证明环节能否推广到相同的更高局部维数。",
+      "statement": "考虑两个局部维数均为 $d>3$ 的多能级量子系统。取密度矩阵的有序谱\n$$\n\\lambda_1\\ge \\lambda_2\\ge\\cdots\\ge\\lambda_{d^2}\\ge 0,\\qquad \\sum_{k=1}^{d^2}\\lambda_k=1.\n$$\n令 $S_+=\\{(i,j):1\\le i\\le j\\le d\\}$，$S_-=\\{(i,j):1\\le i<j\\le d\\}$。设 $\\sigma_\\pm:S_\\pm\\to\\{1,\\ldots,|S_\\pm|\\}$ 为双射排序。若存在实数 $x_1>\\cdots>x_d>0$，使\n$$\n\\begin{aligned}\n\\sigma_+(p)<\\sigma_+(q)&\\implies x_i x_j\\ge x_k x_l\n&& (p=(i,j),\\ q=(k,l)\\in S_+),\\\\\n\\sigma_+(p)<\\sigma_+(q)&\\implies \\sigma_-(p)<\\sigma_-(q)\n&& (p,q\\in S_-),\n\\end{aligned}\n$$\n则称该排序对可容许。因此乘积相等时可以按上述条件相容地排序。对每个可容许排序对，定义实对称 Hildebrand 矩阵 $L$\n$$\nL_{ii}=2\\lambda_{d^2+1-\\sigma_+(i,i)},\\qquad\nL_{ij}=L_{ji}=\\lambda_{d^2+1-\\sigma_+(i,j)}-\\lambda_{\\sigma_-(i,j)}\\quad(i<j).\n$$\nChen 与 Klco 在定理 II.2 中证明，$d=3$ 时的两个这类矩阵各至多有一个负特征值。下列断言在所有更高局部维数中是否成立？\n\n对于每个整数 $d>3$、任意上述有序谱及任意可容许排序对 $(\\sigma_+,\\sigma_-)$，矩阵 $L$ 严格小于零的特征值个数（按重数计）至多为一。",
+      "title": "Chen–Klco 的 Hildebrand 矩阵至多一个负特征值的界在高维是否仍成立？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-090154-0667-chen-klco-2026-hildebrand-negative-index-persistence",
+  "review_scope": {
+    "boundary_cases": "The bound begins at d = 4. The source treatment of d = 3 is recorded as prior credit. Equal spectral entries, zero spectral entries, and tied products are allowed. Zero matrix eigenvalues are excluded from the count.",
+    "correspondence": {
+      "conclusion": "The target bounds by one the number of strictly negative eigenvalues of every admissible Hildebrand matrix, with repeats counted by the eigenvalue index.",
+      "correspondence": "The change from one-based ranks to Fin preserves the plus reversal and forward minus rank. The Hermitian realization preserves the real symmetric spectrum, including multiplicity.",
+      "definitions": "Hildebrand’s weak and strict pair sets, compatible bijective rank orderings, and real symmetric matrix are represented by finite pair subtypes, equivalences and the sum of a real-entry complex array with its adjoint.",
+      "hypotheses": "The same d indexes both subsystems. The spectrum has d squared ordered nonnegative entries of total one. Admissibility uses a strictly decreasing positive real witness, weak product comparisons and induced minus ranks.",
+      "reviewer": "site-review-F7iZ5g6c1DbOEUFF1MWClwv5TKWUIHarEItbBw5pvCM",
+      "scope": "The frozen proposition is the universal persistence question at d greater than three. Chen and Klco’s two-qutrit theorem is the source case. Ref. [51] supplies the matrix construction, and the pinned TrureTuring result separately supplies a dimension-four refutation.",
+      "source_statement": "Chen and Klco §V, p. 16 asks whether Theorem II.2’s rank limit for the corresponding matrix inequalities persists in qudit–qudit systems with equal local dimension d greater than three."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines its own pair sets, rank maps, matrix and index count. The separate proof candidate imports the pinned TrureTuring declaration and uses the negation of the same complete universal proposition.",
+    "domains": "The parameter is a natural local dimension greater than three. Spectrum entries and ordering witnesses are real, and the matrix is d by d with real entries viewed over the complex numbers.",
+    "nonvacuity": "In every eligible dimension the constant trace-one spectrum is available. A strictly decreasing positive witness yields a sorted plus rank, with the minus rank assigned by sorting the strict pairs in the inherited order.",
+    "preparer": "site-publication-0954ecc95ad4f7192d01676f2f9992d88e04c898",
+    "reviewer": "site-review-F7iZ5g6c1DbOEUFF1MWClwv5TKWUIHarEItbBw5pvCM",
+    "source_sha256": "0cdb431d1caeb79a7589c218e42aed7cf0c24fb580d14ac0e16832fcf9498196",
+    "target_digest": "460b0fe1464865c6e5352fde886ef0b01d873dbf0075a677dde2cd7699549305"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthew Chen",
+      "Natalie Klco"
+    ],
+    "locator": "arXiv:2610.10820v1, §V, Discussion, printed and PDF p. 16, right column, paragraph beginning “Given the multifaceted value of the analytic APPT purity bound”. The question concerns the persistence of the rank bound of Theorem II.2 for d > 3. The rank bound and the two qutrit–qutrit matrices are in §II C, p. 5, Theorem II.2 and Eq. (5a)–(5b).",
+    "path": "README.md",
+    "prior_credit": "Matthew Chen and Natalie Klco prove in Theorem II.2 of arXiv:2610.10820v1 (§II C, p. 5, and Appendix A) that for any ordered two-qutrit density-matrix spectrum (d = 3), the two Hildebrand matrices in Eqs. (5a) and (5b) each have at most one strictly negative eigenvalue. In §V (Discussion, p. 16), they ask whether this bound persists for the corresponding inequalities in qudit–qudit systems with d > 3, leaving the question open in that version.",
+    "revision": "0954ecc95ad4f7192d01676f2f9992d88e04c898",
+    "sha256": "0cdb431d1caeb79a7589c218e42aed7cf0c24fb580d14ac0e16832fcf9498196"
+  },
+  "source_digest": "0cdb431d1caeb79a7589c218e42aed7cf0c24fb580d14ac0e16832fcf9498196",
+  "sources": {
+    "README.md": {
+      "sha256": "0cdb431d1caeb79a7589c218e42aed7cf0c24fb580d14ac0e16832fcf9498196"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Finset\nopen scoped BigOperators Matrix ComplexOrder\n\n/- Definitions adapted from TrureTuring (Apache-2.0), D5/S3/Quantum/Entanglement/AbsolutePPT/HildebrandNegativeIndexRefutation.lean\n   at 1161e97e2525bf5f234321685d4420c8c52f30a4, and its dependencies for pair types and eigenvalue counts. -/\n\nabbrev ChenKlcoHildebrand.UT (d : ℕ) :=\n  {p : Fin d × Fin d // p.1 ≤ p.2}\n\nabbrev ChenKlcoHildebrand.PositiveIndex (d : ℕ) :=\n  {p : Fin d × Fin d // p.1 < p.2}\n\nabbrev ChenKlcoHildebrand.PlusOrdering (d : ℕ) :=\n  ChenKlcoHildebrand.UT d ≃ Fin (Fintype.card (ChenKlcoHildebrand.UT d))\n\nabbrev ChenKlcoHildebrand.MinusOrdering (d : ℕ) :=\n  ChenKlcoHildebrand.PositiveIndex d ≃ Fin (Fintype.card (ChenKlcoHildebrand.PositiveIndex d))\n\ndef ChenKlcoHildebrand.minusToPlus {d : ℕ} (p : ChenKlcoHildebrand.PositiveIndex d) : ChenKlcoHildebrand.UT d :=\n  ⟨p.1, p.2.le⟩\n\ndef ChenKlcoHildebrand.Compatible {d : ℕ}\n    (sigmaP : ChenKlcoHildebrand.PlusOrdering d) (sigmaM : ChenKlcoHildebrand.MinusOrdering d)\n    (x : Fin d → ℝ) : Prop :=\n  (∀ p q : ChenKlcoHildebrand.UT d,\n    sigmaP p < sigmaP q →\n      x q.1.1 * x q.1.2 ≤ x p.1.1 * x p.1.2) ∧\n  (∀ p q : ChenKlcoHildebrand.PositiveIndex d,\n    sigmaP (ChenKlcoHildebrand.minusToPlus p) < sigmaP (ChenKlcoHildebrand.minusToPlus q) →\n      sigmaM p < sigmaM q)\n\ndef ChenKlcoHildebrand.Admissible {d : ℕ}\n    (sigmaP : ChenKlcoHildebrand.PlusOrdering d) (sigmaM : ChenKlcoHildebrand.MinusOrdering d) : Prop :=\n  ∃ x : Fin d → ℝ,\n    StrictAnti x ∧\n    (∀ i, 0 < x i) ∧\n    ChenKlcoHildebrand.Compatible sigmaP sigmaM x\n\nnoncomputable def ChenKlcoHildebrand.plusIndex {d : ℕ}\n    (r : Fin (Fintype.card (ChenKlcoHildebrand.UT d))) : Fin (d * d) :=\n  (Fin.castLE\n    (by\n      simpa only [ChenKlcoHildebrand.UT, Fintype.card_prod, Fintype.card_fin] using\n        (Fintype.card_subtype_le\n          (fun p : Fin d × Fin d => p.1 ≤ p.2)))\n    r).rev\n\nnoncomputable def ChenKlcoHildebrand.minusIndex {d : ℕ}\n    (r : Fin (Fintype.card (ChenKlcoHildebrand.PositiveIndex d))) : Fin (d * d) :=\n  Fin.castLE\n    (by\n      simpa only [ChenKlcoHildebrand.PositiveIndex, Fintype.card_prod, Fintype.card_fin] using\n        (Fintype.card_subtype_le\n          (fun p : Fin d × Fin d => p.1 < p.2)))\n    r\n\nnoncomputable def ChenKlcoHildebrand.hildebrandArray (d : ℕ)\n    (lam : Fin (d * d) → ℝ)\n    (sigmaP : ChenKlcoHildebrand.PlusOrdering d) (sigmaM : ChenKlcoHildebrand.MinusOrdering d) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  fun i j =>\n    if hij : i ≤ j then\n      (lam (ChenKlcoHildebrand.plusIndex (sigmaP ⟨(i, j), hij⟩)) : ℂ)\n    else\n      -(lam (ChenKlcoHildebrand.minusIndex\n        (sigmaM ⟨(j, i), lt_of_not_ge hij⟩)) : ℂ)\n\nnoncomputable def ChenKlcoHildebrand.hildebrandMatrix (d : ℕ)\n    (lam : Fin (d * d) → ℝ)\n    (sigmaP : ChenKlcoHildebrand.PlusOrdering d) (sigmaM : ChenKlcoHildebrand.MinusOrdering d) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  let A := ChenKlcoHildebrand.hildebrandArray d lam sigmaP sigmaM\n  A + Aᴴ\n\ntheorem ChenKlcoHildebrand.hildebrandMatrix_isHermitian (d : ℕ)\n    (lam : Fin (d * d) → ℝ)\n    (sigmaP : ChenKlcoHildebrand.PlusOrdering d) (sigmaM : ChenKlcoHildebrand.MinusOrdering d) :\n    (ChenKlcoHildebrand.hildebrandMatrix d lam sigmaP sigmaM).IsHermitian :=\n  Matrix.isHermitian_add_transpose_self\n    (ChenKlcoHildebrand.hildebrandArray d lam sigmaP sigmaM)\n\ndef ChenKlcoHildebrand.OrderedSpectrum (d : ℕ)\n    (lam : Fin (d * d) → ℝ) : Prop :=\n  Antitone lam ∧\n  (∀ i, 0 ≤ lam i) ∧\n  (∑ i, lam i) = 1\n\nnoncomputable def ChenKlcoHildebrand.negIndex {d : ℕ}\n    {A : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) : ℕ :=\n  Finset.card (Finset.univ.filter (fun i : Fin d => hA.eigenvalues i < 0))\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 3 < d →\n    ∀ lam : Fin (d * d) → ℝ,\n      ChenKlcoHildebrand.OrderedSpectrum d lam →\n      ∀ (sigmaP : ChenKlcoHildebrand.PlusOrdering d) (sigmaM : ChenKlcoHildebrand.MinusOrdering d),\n        ChenKlcoHildebrand.Admissible sigmaP sigmaM →\n        ChenKlcoHildebrand.negIndex\n          (ChenKlcoHildebrand.hildebrandMatrix_isHermitian d lam sigmaP sigmaM) ≤ 1\n",
+    "state": "preparing",
+    "target_digest": "460b0fe1464865c6e5352fde886ef0b01d873dbf0075a677dde2cd7699549305"
+  },
+  "target_id": "proposition"
+}
